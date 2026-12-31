@@ -489,6 +489,7 @@ BuildRequires:	pkgconfig(libpci)
 BuildRequires:	pkgconfig(libexif)
 BuildRequires:	ninja
 BuildRequires:	nodejs
+BuildRequires:	typescript
 BuildRequires:	jdk-current
 
 %description
@@ -575,7 +576,11 @@ sed -i \
 	-e '/prefs-only-keep-cookies-until-exit/d' \
 	-e '/disable-webstore-urls.patch/d' \
 	$UGDIR/patches/series
+# The prebuilt TypeScript compiler is linux-amd64 only. Keep its
+# declarations and use the system compiler, which is the same 7.0.2.
+sed -i "\#third_party/typescript/linux-amd64/#d" $UGDIR/utils/prune_binaries.py
 python $UGDIR/utils/prune_binaries.py ./ $UGDIR/pruning.list --verbose || :
+ln -sf /usr/bin/tsc third_party/typescript/linux-amd64/src/lib/tsc
 python $UGDIR/utils/patches.py apply ./ $UGDIR/patches
 python $UGDIR/utils/domain_substitution.py apply -r $UGDIR/domain_regex.list -f $UGDIR/domain_substitution.list -c domainsubcache.tar.gz ./
 %endif
