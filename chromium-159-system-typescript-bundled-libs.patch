@@ -1,0 +1,17 @@
+The system TypeScript 7 compiler embeds its default libraries and lists them
+as bundled:///libs/.... WebUI's dependency check treats those virtual paths
+as undeclared inputs. They are part of the compiler, not the source tree.
+
+--- a/tools/typescript/validate_tsconfig.py
++++ b/tools/typescript/validate_tsconfig.py
+@@ -311,6 +311,10 @@
+ 
+   missing_inputs = []
+   for f in definitions_files:
++    # System tsc embeds the default libraries and lists them as
++    # bundled:///libs/.... They are not build inputs.
++    if 'bundled:' in f.replace('\\', '/'):
++      continue
+     # File path relative to the current working directory.
+     f_from_cwd = os.path.relpath(f, _CWD).replace('\\', '/')
+     is_gen_file = f_from_cwd.startswith(gen_dir_from_build)

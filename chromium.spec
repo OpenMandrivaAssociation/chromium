@@ -313,6 +313,8 @@ Patch1057:	chromium-145-swiftshader-missing-include.patch
 Patch1058:	chromium-159-system-rust-no-crubit.patch
 # Clang 23 rejects -fmodule-name on the precompiled header.
 Patch1059:	chromium-159-clang23-no-module-name.patch
+# System tsc lists its embedded libraries as bundled:///libs paths.
+Patch1060:	chromium-159-system-typescript-bundled-libs.patch
 
 # ============================================================================
 # Patches 2000 to 2999 are applied inside the CEF tree.
@@ -582,7 +584,8 @@ sed -i \
 	-e '/disable-webstore-urls.patch/d' \
 	$UGDIR/patches/series
 # The prebuilt TypeScript compiler is linux-amd64 only. Keep its
-# declarations and use the system compiler, which is the same 7.0.2.
+# declarations, which devtools lists as inputs, and use the system
+# compiler. Its embedded libraries include the trusted-types DOM types.
 sed -i "\#third_party/typescript/linux-amd64/#d" $UGDIR/utils/prune_binaries.py
 python $UGDIR/utils/prune_binaries.py ./ $UGDIR/pruning.list --verbose || :
 ln -sf /usr/bin/tsc third_party/typescript/linux-amd64/src/lib/tsc
@@ -886,7 +889,9 @@ enable_media_drm_storage=true
 # This really is znver1 only, as it enables SSE4.2, BMI2 and AVX2
 enable_perfetto_x64_cpu_opt=true
 %endif
-enable_precompiled_headers=true
+# Upstream leaves this off on Linux. Clang 23 builds the gcc-style .gch,
+# then cannot find it through -include of the header stem.
+enable_precompiled_headers=false
 is_official_build=true
 # Errors out because it pretends to be ChromeOS only, but should actually work...
 # FIXME try removing the assert in ui/ozone/platform/drm/BUILD.gn
