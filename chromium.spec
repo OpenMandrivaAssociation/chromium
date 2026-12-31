@@ -74,9 +74,9 @@
 # re2 (as of 124.x): //third_party/googletest:gtest_config(//build/toolchain/linux/unbundle:default) needs //third_party/re2:re2_config(//build/toolchain/linux/unbundle:default) (+ libc++/libstdc++ issue)
 # zlib: Breaks extracting extensions
 %if %{with libcxx}
-%global system_libs fontconfig harfbuzz-ng libjpeg libpng libdrm libxml libxslt opus libusb openh264 freetype zstd libwebp
+%global system_libs fontconfig harfbuzz libjpeg libpng libdrm libxml libxslt opus libusb openh264 freetype zstd libwebp
 %else
-%global system_libs fontconfig harfbuzz-ng libjpeg libpng libdrm libxml libxslt opus libusb openh264 freetype zstd libwebp jsoncpp snappy
+%global system_libs fontconfig harfbuzz libjpeg libpng libdrm libxml libxslt opus libusb openh264 freetype zstd libwebp jsoncpp snappy
 # System absl is not quite working yet
 # absl_algorithm absl_base absl_cleanup absl_container absl_crc absl_debugging absl_flags absl_functional absl_hash absl_log absl_log_internal absl_memory absl_meta absl_numeric absl_random absl_status absl_strings absl_synchronization absl_time absl_types absl_utility
 %endif
@@ -405,8 +405,8 @@ BuildRequires:	pkgconfig(flac)
 %if %{system fontconfig}
 BuildRequires:	pkgconfig(fontconfig)
 %endif
-%if %{system harfbuzz-ng}
-BuildRequires:	harfbuzz-devel
+%if %{system harfbuzz}
+BuildRequires:	pkgconfig(harfbuzz)
 %endif
 %if %{system icu}
 BuildRequires:	pkgconfig(icu-i18n)
@@ -653,10 +653,15 @@ for lib in %{system_libs}; do
 	if echo $lib |grep -q ^absl_; then
 		continue
 	fi
+	# Chromium 159 renamed some bundled trees. A missing directory is not
+	# a bundled copy to delete.
+	if [ ! -d "third_party/$lib" ]; then
+		continue
+	fi
 	find "third_party/$lib" -type f \
 		\! -path "third_party/$lib/chromium/*" \
 		\! -path "third_party/$lib/google/*" \
-		\! -path "third_party/harfbuzz-ng/utils/hb_scoped.h" \
+		\! -path "third_party/harfbuzz/utils/hb_scoped.h" \
 		\! -regex '.*\.\(gn\|gni\|isolate\)' \
 		-delete
 done
@@ -750,7 +755,7 @@ use_custom_libcxx=false
 %endif
 EOF
 for i in %{system_libs}; do
-	if [ "$i" = "harfbuzz-ng" ]; then
+	if [ "$i" = "harfbuzz" ]; then
 		echo use_system_harfbuzz=true >>openmandriva.gn_args
 	else
 		echo use_system_$i=true >>openmandriva.gn_args
