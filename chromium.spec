@@ -626,9 +626,10 @@ sed -i 's/OFFICIAL_BUILD/GOOGLE_CHROME_BUILD/' \
 rm -rf third_party/libc++ third_party/libc++abi
 %endif
 
-# Hard code extra version
+# Hard code extra version. Chromium 159 reads CHROME_VERSION_EXTRA through
+# base::Environment instead of getenv().
 FILE=chrome/common/channel_info_posix.cc
-sed -i.orig -e 's/getenv("CHROME_VERSION_EXTRA")/"%{product_vendor} %{product_version}"/' $FILE
+sed -i.orig -e 's/return channel_env.value_or(std::string());/return std::string("%{product_vendor} %{product_version}");/' $FILE
 cmp $FILE $FILE.orig && exit 1
 
 # use the system nodejs
