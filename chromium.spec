@@ -308,6 +308,9 @@ Patch1055:	chromium-124-qt6.patch
 Patch1056:	chromium-131-fix-qt-ui.patch
 # Complete type for llvm::DFAPacketizer in bundled SwiftShader LLVM.
 Patch1057:	chromium-145-swiftshader-missing-include.patch
+# System Rust has no Crubit. cxx bridges for fonts, QR, and web bundles;
+# IFT and private-verification-token issuance are stubbed.
+Patch1058:	chromium-159-system-rust-no-crubit.patch
 
 # ============================================================================
 # Patches 2000 to 2999 are applied inside the CEF tree.
