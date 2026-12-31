@@ -952,6 +952,8 @@ export CC="%{__cc}"
 export CXX="%{__cxx}"
 
 python tools/gn/bootstrap/bootstrap.py --skip-generate-buildfiles
+# v8 metagen runs gn desc. It looks on PATH and in buildtools/, not in out/Release.
+export PATH="$PWD/out/Release:$PATH"
 
 python third_party/libaddressinput/chromium/tools/update-strings.py
 
