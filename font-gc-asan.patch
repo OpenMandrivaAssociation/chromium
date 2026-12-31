@@ -1,31 +1,21 @@
-diff -up chromium-141.0.7390.122/third_party/blink/renderer/platform/fonts/font_face_creation_params.h.16~ chromium-141.0.7390.122/third_party/blink/renderer/platform/fonts/font_face_creation_params.h
---- chromium-141.0.7390.122/third_party/blink/renderer/platform/fonts/font_face_creation_params.h.16~	2025-10-21 00:02:24.000000000 +0200
-+++ chromium-141.0.7390.122/third_party/blink/renderer/platform/fonts/font_face_creation_params.h	2025-10-26 17:53:05.712770659 +0100
-@@ -79,8 +79,11 @@ class FontFaceCreationParams {
+Use the upstream ADDRESS_SANITIZER optional-string path for font filenames
+on every build. libstdc++ (and ASAN) crash if HashMap default-constructs
+FontFaceCreationParams without running the std::string destructor; libc++
+is more tolerant, but the safe path is valid for both.
+
+--- a/third_party/blink/renderer/platform/fonts/font_face_creation_params.h
++++ b/third_party/blink/renderer/platform/fonts/font_face_creation_params.h
+@@ -75,7 +75,7 @@
    }
    const std::string& Filename() const {
-     DCHECK_EQ(creation_type_, kCreateFontByFciIdAndTtcIndex);
+     DCHECK_EQ(creation_type_, FontFaceCreationType::kFciIdAndTtcIndex);
 -#if defined(ADDRESS_SANITIZER)
--    DCHECK(filename_.has_value());
 +#if 1
-+    //DCHECK(filename_.has_value());
-+    if (!filename_.has_value()) {
-+      LOG(ERROR) << "filename has no value!";
-+    }
+     DCHECK(filename_.has_value());
      return *filename_;
  #else
-     return filename_;
-@@ -128,7 +131,7 @@ class FontFaceCreationParams {
+@@ -124,7 +124,7 @@
    AtomicString family_;
- 
-   void SetFilename(std::string& filename) {
--#if defined(ADDRESS_SANITIZER)
-+#if 1
-     *filename_ = filename;
- #else
-     filename_ = filename;
-@@ -136,7 +139,7 @@ class FontFaceCreationParams {
-   }
  
    bool FilenameEqual(const FontFaceCreationParams& other) const {
 -#if defined(ADDRESS_SANITIZER)
@@ -33,7 +23,7 @@ diff -up chromium-141.0.7390.122/third_party/blink/renderer/platform/fonts/font_
      if (!filename_.has_value() || !other.filename_.has_value()) {
        return filename_.has_value() == other.filename_.has_value();
      }
-@@ -147,14 +150,14 @@ class FontFaceCreationParams {
+@@ -135,14 +135,14 @@
    }
  
    bool HasFilename() const {

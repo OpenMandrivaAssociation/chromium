@@ -98,9 +98,9 @@ Name:		chromium-browser-%{channel}
 %endif
 # Working version numbers can be found at
 # https://chromiumdash.appspot.com/releases?platform=Linux
-Version:	141.0.7390.122
+Version:	159.0.8154.112
 ### Don't be evil!!! ###
-%define ungoogled 141.0.7390.122-1
+%define ungoogled 159.0.8154.112-1
 %if %{with cef}
 # To find the CEF commit matching the Chromium version, look up the
 # right branch at
@@ -115,7 +115,7 @@ Version:	141.0.7390.122
 # system libxml with TLS disabled.
 %define cef 9a14dc9ff79d192b3ab810ad3736f235cd7c609a
 %endif
-Release:	2
+Release:	1
 Summary:	A fast webkit-based web browser
 Group:		Networking/WWW
 License:	BSD, LGPL
@@ -147,16 +147,16 @@ Source1000:	https://github.com/ungoogled-software/ungoogled-chromium/archive/ref
 ### 0-99: Fedora
 # https://src.fedoraproject.org/rpms/chromium/tree/rawhide
 # Use /etc/chromium for master_prefs
-Patch1:		https://src.fedoraproject.org/rpms/chromium/raw/rawhide/f/chromium-68.0.3440.106-master-prefs-path.patch
-Patch2:		https://src.fedoraproject.org/rpms/chromium/raw/rawhide/f/chromium-67.0.3396.62-gn-system.patch
-Patch3:		https://src.fedoraproject.org/rpms/chromium/raw/rawhide/f/chromium-103.0.5060.53-update-rjsmin-to-1.2.0.patch
+Patch1:		chromium-115-initial_prefs-etc-path.patch
+Patch2:		chromium-67.0.3396.62-gn-system.patch
+Patch3:		chromium-103.0.5060.53-update-rjsmin-to-1.2.0.patch
 # Use gn system files
 %if %{system zlib}
 # Do not mangle zlib
 Patch4:		https://src.fedoraproject.org/rpms/chromium/raw/rawhide/f/chromium-77.0.3865.75-no-zlib-mangle.patch
 %endif
 # Needs to be submitted..
-Patch6:		https://src.fedoraproject.org/rpms/chromium/raw/rawhide/f/chromium-107-proprietary-codecs.patch
+Patch6:		chromium-107-proprietary-codecs.patch
 # Disable whitelist, allow everything
 #Patch7:		https://src.fedoraproject.org/rpms/chromium/raw/rawhide/f/chromium-122-disable-FFmpegAllowLists.patch
 
@@ -165,59 +165,63 @@ Patch6:		https://src.fedoraproject.org/rpms/chromium/raw/rawhide/f/chromium-107-
 # https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=chromium-wayland-vaapi
 
 ### 200-299: Gentoo
-Patch200:	https://gitweb.gentoo.org/repo/gentoo.git/plain/www-client/chromium/files/chromium-124-libwebp-shim-sharpyuv.patch
+Patch200:	chromium-124-libwebp-shim-sharpyuv.patch
 
 ### 300-399: Debian
 # https://sources.debian.org/patches/chromium/
 # Mostly fixes for libstdc++ related failures
-Patch300:	https://sources.debian.org/data/main/c/chromium/140.0.7339.80-1/debian/patches/fixes/ps-print.patch
-Patch301:	https://sources.debian.org/data/main/c/chromium/140.0.7339.80-1/debian/patches/fixes/widevine-locations.patch
+Patch300:	ps-print.patch
+Patch301:	widevine-locations.patch
 # Not needed for OM
 ###		https://sources.debian.org/data/main/c/chromium/140.0.7339.80-1/debian/patches/fixes/rust-clanglib.patch
-Patch302:	https://sources.debian.org/data/main/c/chromium/140.0.7339.80-1/debian/patches/fixes/material-utils.patch
-Patch303:	https://sources.debian.org/data/main/c/chromium/140.0.7339.80-1/debian/patches/fixes/strlcpy.patch
+Patch302:	material-utils.patch
+# glibc provides strlcpy; Debian dropped this as unneeded since clang 19.
+#Patch303:	strlcpy.patch
 # Not needed for OM
 ###		https://sources.debian.org/data/main/c/chromium/140.0.7339.80-1/debian/patches/fixes/bindgen.patch
-Patch304:	https://sources.debian.org/data/main/c/chromium/140.0.7339.80-1/debian/patches/fixes/memory-allocator-dcheck-assert-fix.patch
-Patch305:	https://sources.debian.org/data/main/c/chromium/137.0.7151.55-3/debian/patches/fixes/clang-rust-target.patch
-Patch306:	https://sources.debian.org/data/main/c/chromium/140.0.7339.80-1/debian/patches/fixes/predictor-denial-of-service.patch
-Patch307:	https://sources.debian.org/data/main/c/chromium/140.0.7339.80-1/debian/patches/fixes/fix-assert-in-vnc-sessions.patch
-Patch308:	https://sources.debian.org/data/main/c/chromium/140.0.7339.80-1/debian/patches/fixes/armhf-timespec.patch
-Patch309:	https://sources.debian.org/data/main/c/chromium/140.0.7339.80-1/debian/patches/fixes/updater-test.patch
-Patch310:	https://sources.debian.org/data/main/c/chromium/141.0.7390.122-1/debian/patches/fixes/font-gc-asan.patch
-Patch312:	https://sources.debian.org/data/main/c/chromium/140.0.7339.80-1/debian/patches/fixes/libsync-rk3588-panthor.patch
-Patch314:	https://sources.debian.org/data/main/c/chromium/140.0.7339.80-1/debian/patches/fixes/headless-gn.patch
+Patch304:	memory-allocator-dcheck-assert-fix.patch
+Patch305:	clang-rust-target.patch
+Patch306:	predictor-denial-of-service.patch
+Patch307:	fix-assert-in-vnc-sessions.patch
+Patch308:	armhf-timespec.patch
+Patch309:	updater-test.patch
+Patch310:	font-gc-asan.patch
+# sync_pt_info size is already computed upstream.
+#Patch312:	libsync-rk3588-panthor.patch
+Patch314:	headless-gn.patch
 #Patch315:	https://sources.debian.org/data/main/c/chromium/140.0.7339.80-1/debian/patches/fixes/stdatomic.patch
-Patch316:	https://sources.debian.org/data/main/c/chromium/140.0.7339.80-1/debian/patches/fixes/make-pair.patch
-Patch324:	https://sources.debian.org/data/main/c/chromium/140.0.7339.80-1/debian/patches/debianization/swiftshader-use-llvm-16.patch
+Patch316:	make-pair.patch
+Patch324:	swiftshader-use-llvm-16.patch
 # (Mostly) duplicates from ungoogled patchset
 ###		https://sources.debian.org/data/main/c/chromium/140.0.7339.80-1/debian/patches/disable/tests.patch
-Patch325:	https://sources.debian.org/data/main/c/chromium/140.0.7339.80-1/debian/patches/disable/tests-swiftshader.patch
+Patch325:	tests-swiftshader.patch
 # Already disabled by ungoogled patchset
 ###		https://sources.debian.org/data/main/c/chromium/140.0.7339.80-1/debian/patches/disable/signin.patch
-Patch326:	https://sources.debian.org/data/main/c/chromium/140.0.7339.80-1/debian/patches/disable/android.patch
+# The android md5sum dependency this removed is already gone.
+#Patch326:	android.patch
 #FIXME#Patch327:	https://sources.debian.org/data/main/c/chromium/140.0.7339.80-1/debian/patches/disable/catapult.patch
-Patch328:	https://sources.debian.org/data/main/c/chromium/140.0.7339.80-1/debian/patches/disable/font-tests.patch
+Patch328:	font-tests.patch
 # Clashes with ungoogled patchset, probably not needed
 ###		https://sources.debian.org/data/main/c/chromium/140.0.7339.80-1/debian/patches/disable/google-api-warning.patch
 # Already disabled in ungoogled patchset
 ###		https://sources.debian.org/data/main/c/chromium/140.0.7339.80-1/debian/patches/disable/third-party-cookies.patch
 # MODIFIED by OM to apply on top of ungoogled tree
-Patch329:	https://sources.debian.org/data/main/c/chromium/140.0.7339.80-1/debian/patches/disable/driver-chrome-path.patch
-Patch330:	https://sources.debian.org/data/main/c/chromium/140.0.7339.80-1/debian/patches/disable/widevine-cdm-cu.patch
-Patch331:	https://sources.debian.org/data/main/c/chromium/140.0.7339.80-1/debian/patches/disable/clang-version-check.patch
-Patch332:	https://sources.debian.org/data/main/c/chromium/140.0.7339.80-1/debian/patches/disable/screen-ai-blob.patch
-Patch333:	https://sources.debian.org/data/main/c/chromium/140.0.7339.80-1/debian/patches/system/icu-shim.patch
-Patch334:	https://sources.debian.org/data/main/c/chromium/140.0.7339.80-1/debian/patches/system/jpeg.patch
-Patch335:	https://sources.debian.org/data/main/c/chromium/140.0.7339.80-1/debian/patches/system/openjpeg.patch
-Patch336:	https://sources.debian.org/data/main/c/chromium/140.0.7339.80-1/debian/patches/system/opus.patch
+Patch329:	driver-chrome-path.patch
+Patch330:	widevine-cdm-cu.patch
+Patch331:	clang-version-check.patch
+Patch332:	screen-ai-blob.patch
+Patch333:	icu-shim.patch
+Patch334:	jpeg.patch
+# pdfium already guards OPJ_STATIC and ships a system libopenjpeg2 pkg-config target.
+#Patch335:	openjpeg.patch
+Patch336:	opus.patch
 # Duplicate - but not sure where the other version comes from. Ungoogled?
 ###		https://sources.debian.org/data/main/c/chromium/140.0.7339.80-1/debian/patches/system/rapidjson.patch
 # Incompatible with OM for now, since we don't have the system package
 ###		https://sources.debian.org/data/main/c/chromium/140.0.7339.80-1/debian/patches/system/rollup.patch
 
 ### 400-999: Patches from 3rd party projects that aren't distro packages
-Patch401:	https://codeberg.org/selfisekai/copium/raw/branch/main/cr137-no-exec_script_allowlist.patch
+Patch401:	cr137-no-exec_script_allowlist.patch
 Patch403:	https://codeberg.org/selfisekai/copium/raw/branch/main/cr138-node-version-check.patch
 Patch407:	chromium-129-system-absl.patch
 #Patch408:	chromium-129-libstdc++-buildfixes.patch
@@ -228,13 +232,14 @@ Patch407:	chromium-129-system-absl.patch
 #Patch411:	https://raw.githubusercontent.com/ungoogled-software/ungoogled-chromium-fedora/master/chromium-91.0.4472.77-java-only-allowed-in-android-builds.patch
 # From OBS CEF fork
 # https://github.com/obsproject/cef/commits/6261-shared-textures
-Patch420:	https://github.com/obsproject/cef/commit/27e977332df56c6251f4ee418d6bd51be073767d.patch
-Patch421:	https://github.com/obsproject/cef/commit/f88220be4c4c02db5f9f0170dfc515d86a6f0c48.patch
+# Applied inside the CEF tree as patch 2200.
+# Applied inside the CEF tree as patch 2201.
 
 ### 1000+: Our own patches
 Patch1001:	chromium-64-system-curl.patch
 Patch1002:	chromium-69-no-static-libstdc++.patch
-Patch1003:	chromium-system-zlib.patch
+# profiling_host target this patched has been removed. System zlib stays disabled.
+#Patch1003:	chromium-system-zlib.patch
 Patch1004:	chromium-107-system-libs.patch
 # FIXME needs porting
 #Patch1005:	chromium-restore-jpeg-xl-support.patch
@@ -248,7 +253,8 @@ Patch1012:	chromium-105-minizip-ng.patch
 %endif
 Patch1013:	chromium-132-compile.patch
 Patch1014:	chromium-126-fix-build-on-non-ChromeOS-linux.patch
-Patch1015:	chromium-113.0.5672.63-compile.patch
+# Bundled libaom still has the one-pass quantizer define. System libaom stays disabled.
+#Patch1015:	chromium-113.0.5672.63-compile.patch
 Patch1016:	chroimum-119-workaround-crash-on-startup.patch
 # More and better search engines
 # https://bugs.chromium.org/p/chromium/issues/detail?id=1502905
@@ -281,14 +287,36 @@ Patch1030:	chromium-133-workaround-bug-381407882.patch
 Patch1040:	chromium-134-drop-workarounds-for-ancient-mesa-bugs.patch
 Patch1041:	chromium-134-drop-workarounds-for-ancient-mesa-bugs-part2.patch
 Patch1042:	chromium-134-if-chromeos-can-do-it-so-can-linux.patch
-Patch1043:	chromium-139-workaround-clang-21.patch
+# The clang 21 fatal overlay assert this worked around is gone.
+#Patch1043:	chromium-139-workaround-clang-21.patch
 #Patch1044:	chromium-136-no-unknown-clang-flag.patch
 Patch1047:	chromium-system-bindgen.patch
+
+# GTK4 icon-theme stub signatures. The package builds with gtk 4.
+Patch1050:	chromium-159-ftbfs-gtk4.patch
+# System zstd unbundle has no headers target that net and caspian depend on.
+Patch1051:	chromium-zstd-header-deps.patch
+# glibc 2.42+ numeric B115200 constants are not the encoded CBAUD values.
+Patch1052:	glibc-2.42-baud-rate-fix.patch
+# System libpng unbundle has no testonly group that unit tests and imagediff depend on.
+Patch1053:	chromium-159-system-libpng-testonly.patch
+# Complete type for CSSStyleSheet in generated observable-array headers.
+Patch1054:	chromium-159-css-style-sheet.patch
+# Qt6 shim also needs the Gui module.
+Patch1055:	chromium-124-qt6.patch
+# Qt6 QString::toStdString mishandles font family names.
+Patch1056:	chromium-131-fix-qt-ui.patch
+# Complete type for llvm::DFAPacketizer in bundled SwiftShader LLVM.
+Patch1057:	chromium-145-swiftshader-missing-include.patch
 
 # ============================================================================
 # Patches 2000 to 2999 are applied inside the CEF tree.
 # ============================================================================
-# (we currently don't have any such patches)
+%if 0%{?cef:1}
+# Mailbox diffs against the CEF repository. Applied after entering cef.
+Patch2200:	https://github.com/obsproject/cef/commit/27e977332df56c6251f4ee418d6bd51be073767d.patch
+Patch2201:	https://github.com/obsproject/cef/commit/f88220be4c4c02db5f9f0170dfc515d86a6f0c48.patch
+%endif
 
 # ============================================================================
 # Patches 3000+ are from the various chromium upstream repositories
@@ -698,7 +726,7 @@ sed -i -e 's,/lib/clang/,/lib64/clang/,g' buildtools/third_party/libc++/modules.
 %endif
 
 # We use our version of clang, regardless of what upstream wants
-sed -i -E 's,(clang_version.*= *)".*,\1"21",' build/toolchain/toolchain.gni
+sed -i -E 's,(clang_version.*= *)".*",\1"23",' build/toolchain/toolchain.gni
 
 cat >openmandriva.gn_args <<EOF
 use_sysroot=false

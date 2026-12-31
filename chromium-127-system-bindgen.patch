@@ -1,9 +1,8 @@
-diff -up chromium-127.0.6533.88/build/rust/rust_bindgen.gni.omv~ chromium-127.0.6533.88/build/rust/rust_bindgen.gni
---- chromium-127.0.6533.88/build/rust/rust_bindgen.gni.omv~	2024-08-01 22:26:49.682207301 +0200
-+++ chromium-127.0.6533.88/build/rust/rust_bindgen.gni	2024-08-01 22:27:39.039461416 +0200
-@@ -11,7 +11,7 @@ if (is_win) {
-   import("//build/toolchain/win/win_toolchain_data.gni")
- }
+--- a/build/rust/rust_bindgen_generator.gni
++++ b/build/rust/rust_bindgen_generator.gni
+@@ -7,7 +7,7 @@
+ import("//build/rust/gni_impl/libclang_args.gni")
+ import("//build/rust/rust_static_library.gni")
  
 -_bindgen_path = "${rust_bindgen_root}/bin/bindgen"
 +_bindgen_path = "/usr/bin/bindgen"

@@ -1,34 +1,25 @@
 --- a/chrome/browser/predictors/loading_data_collector.h
 +++ b/chrome/browser/predictors/loading_data_collector.h
-@@ -22,6 +22,9 @@
- #include "url/gurl.h"
- #include "url/origin.h"
+@@ -54,6 +54,11 @@
+   // `low_priority_subresource_urls` stop growing at this many entries each.
+   static constexpr size_t kMaxLowPriorityEntries = 500;
  
-+// base::flat_set is O(n), limit to a reasonable history length
-+#define MAX_PREDICTOR_SUBRESOURCE_URL_HISTORY 4096
++  // base::flat_set insert is O(n). Upstream caps the long-lived low-priority
++  // sets; also cap URLs learned during the main load so one page cannot
++  // grow this set without bound.
++  static constexpr size_t kMaxSubresourceUrls = 4096;
 +
- namespace content {
- class NavigationHandle;
- }  // namespace content
+   PageRequestSummary(ukm::SourceId ukm_source_id,
+                      const GURL& main_frame_url,
+                      base::TimeTicks navigation_started);
 --- a/chrome/browser/predictors/loading_data_collector.cc
 +++ b/chrome/browser/predictors/loading_data_collector.cc
-@@ -125,8 +125,18 @@
-           net::SimplifyUrlForRequest(resource_load_info.final_url);
-       if (is_low_priority) {
-         low_priority_subresource_urls.insert(final_url);
-+        // Prevent history bloat on long running pathological Web sites
-+	if (low_priority_subresource_urls.size() >
-+              MAX_PREDICTOR_SUBRESOURCE_URL_HISTORY) {
-+          low_priority_subresource_urls.erase(
-+              low_priority_subresource_urls.begin());
-+        }
-       } else {
+@@ -126,7 +126,7 @@
+         if (low_priority_subresource_urls.size() < kMaxLowPriorityEntries) {
+           low_priority_subresource_urls.insert(final_url);
+         }
+-      } else {
++      } else if (subresource_urls.size() < kMaxSubresourceUrls) {
          subresource_urls.insert(final_url);
-+        // Prevent history bloat on long running pathological Web sites
-+	if (subresource_urls.size() > MAX_PREDICTOR_SUBRESOURCE_URL_HISTORY) {
-+          subresource_urls.erase(subresource_urls.begin());
-+        }
        }
        return;
-   }
-k

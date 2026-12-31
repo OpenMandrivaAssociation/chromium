@@ -1,7 +1,6 @@
-diff -up chromium-130.0.6723.58/BUILD.gn.36~ chromium-130.0.6723.58/BUILD.gn
---- chromium-130.0.6723.58/BUILD.gn.36~	2024-10-17 19:25:51.666516669 +0200
-+++ chromium-130.0.6723.58/BUILD.gn	2024-10-17 19:26:29.076883880 +0200
-@@ -128,7 +128,7 @@ group("gn_all") {
+--- a/BUILD.gn
++++ b/BUILD.gn
+@@ -131,7 +131,7 @@
        ]
      }
  
@@ -10,13 +9,13 @@ diff -up chromium-130.0.6723.58/BUILD.gn.36~ chromium-130.0.6723.58/BUILD.gn
        deps += [ "//third_party/abseil-cpp:absl_tests" ]
      }
  
-diff -up chromium-130.0.6723.58/build/linux/unbundle/absl_log.gn.36~ chromium-130.0.6723.58/build/linux/unbundle/absl_log.gn
---- chromium-130.0.6723.58/build/linux/unbundle/absl_log.gn.36~	2024-10-17 01:08:00.961783400 +0200
-+++ chromium-130.0.6723.58/build/linux/unbundle/absl_log.gn	2024-10-17 19:25:51.666516669 +0200
-@@ -17,6 +17,22 @@ pkg_config("system_absl_die_if_null") {
-   packages = [ "absl_die_if_null" ]
+--- a/build/linux/unbundle/absl_log.gn
++++ b/build/linux/unbundle/absl_log.gn
+@@ -106,6 +106,70 @@
+   public_configs = [ ":system_absl_log" ]
  }
  
++
 +pkg_config("system_absl_absl_vlog_is_on") {
 +  packages = [ "absl_absl_vlog_is_on" ]
 +}
@@ -33,13 +32,6 @@ diff -up chromium-130.0.6723.58/build/linux/unbundle/absl_log.gn.36~ chromium-13
 +  packages = [ "absl_log_sink_registry" ]
 +}
 +
- pkg_config("system_absl_log") {
-   packages = [ "absl_log" ]
- }
-@@ -73,6 +89,50 @@ source_set("die_if_null") {
-   public_configs = [ ":system_absl_die_if_null" ]
- }
- 
 +shim_headers("absl_vlog_is_on_shim") {
 +  root_path = "."
 +  prefix = "absl/log/"
@@ -84,28 +76,20 @@ diff -up chromium-130.0.6723.58/build/linux/unbundle/absl_log.gn.36~ chromium-13
 +  public_configs = [ ":system_log_sink_registry" ]
 +}
 +
- shim_headers("globals_shim") {
-   root_path = "."
-   prefix = "absl/log/"
-@@ -116,6 +176,8 @@ source_set("check_test") {
- }
- source_set("die_if_null_test") {
- }
 +source_set("absl_vlog_is_on_test") {
 +}
- source_set("flags_test") {
++
+ source_set("absl_check_test") {
  }
- source_set("globals_test") {
-diff -up chromium-130.0.6723.58/third_party/abseil-cpp/absl.gni.36~ chromium-130.0.6723.58/third_party/abseil-cpp/absl.gni
---- chromium-130.0.6723.58/third_party/abseil-cpp/absl.gni.36~	2024-10-17 01:08:50.918834400 +0200
-+++ chromium-130.0.6723.58/third_party/abseil-cpp/absl.gni	2024-10-17 19:25:51.666516669 +0200
-@@ -20,7 +20,8 @@
+ 
+--- a/third_party/abseil-cpp/absl.gni
++++ b/third_party/abseil-cpp/absl.gni
+@@ -20,7 +20,7 @@
  import("//build_overrides/build.gni")
  
  declare_args() {
 -  absl_build_tests = build_with_chromium
-+  absl_build_tests = false 
-+#build_with_chromium
++  absl_build_tests = false
  }
  
  template("absl_source_set") {
