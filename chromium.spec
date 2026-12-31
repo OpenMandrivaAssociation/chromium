@@ -349,6 +349,7 @@ BuildRequires:	flex
 BuildRequires:	git
 BuildRequires:	rust
 BuildRequires:	rust-bindgen-cli
+BuildRequires:	rustfmt
 BuildRequires:	pkgconfig(alsa)
 BuildRequires:	pkgconfig(krb5)
 BuildRequires:	pkgconfig(libunwind)
