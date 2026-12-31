@@ -214,6 +214,7 @@ Patch333:	icu-shim.patch
 Patch334:	jpeg.patch
 # pdfium already guards OPJ_STATIC and ships a system libopenjpeg2 pkg-config target.
 #Patch335:	openjpeg.patch
+# IAMF includes the bundled Opus tree. The system library build deletes it.
 Patch336:	opus.patch
 # Duplicate - but not sure where the other version comes from. Ungoogled?
 ###		https://sources.debian.org/data/main/c/chromium/140.0.7339.80-1/debian/patches/system/rapidjson.patch
