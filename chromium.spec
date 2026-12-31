@@ -315,6 +315,8 @@ Patch1058:	chromium-159-system-rust-no-crubit.patch
 Patch1059:	chromium-159-clang23-no-module-name.patch
 # System tsc lists its embedded libraries as bundled:///libs paths.
 Patch1060:	chromium-159-system-typescript-bundled-libs.patch
+# Stable rustc always selects bytemuck's removed LaneCount simd impl.
+Patch1061:	chromium-159-bytemuck-stable-simd.patch
 
 # ============================================================================
 # Patches 2000 to 2999 are applied inside the CEF tree.
@@ -354,6 +356,7 @@ BuildRequires:	git
 BuildRequires:	rust
 BuildRequires:	rust-bindgen-cli
 BuildRequires:	rustfmt
+BuildRequires:	golang
 BuildRequires:	pkgconfig(alsa)
 BuildRequires:	pkgconfig(krb5)
 BuildRequires:	pkgconfig(libunwind)
@@ -596,6 +599,12 @@ ln -sf /usr/bin/esbuild third_party/devtools-frontend/src/third_party/esbuild/es
 # Blink's gperf input is the CIPD binary, which prune deletes.
 mkdir -p third_party/gperf/cipd/bin
 ln -sf /usr/bin/gperf third_party/gperf/cipd/bin/gperf
+# Dawn's Tint generator calls a CIPD Go that prune deletes. Its own
+# packages are in the tree, so the system Go needs no module download.
+mkdir -p third_party/dawn/tools/golang/linux-amd64/bin
+mkdir -p third_party/dawn/tools/golang/linux-arm64/bin
+ln -sf /usr/bin/go third_party/dawn/tools/golang/linux-amd64/bin/go
+ln -sf /usr/bin/go third_party/dawn/tools/golang/linux-arm64/bin/go
 python $UGDIR/utils/patches.py apply ./ $UGDIR/patches
 python $UGDIR/utils/domain_substitution.py apply -r $UGDIR/domain_regex.list -f $UGDIR/domain_substitution.list -c domainsubcache.tar.gz ./
 %endif

@@ -1,0 +1,54 @@
+rustversion treats every stable compiler as older than a nightly date, so
+the LaneCount portable_simd impl is always selected. Rust 1.100 already
+removed LaneCount and SupportedLaneCount.
+
+--- a/third_party/rust/chromium_crates_io/vendor/bytemuck-v1/src/pod.rs
++++ b/third_party/rust/chromium_crates_io/vendor/bytemuck-v1/src/pod.rs
+@@ -143,20 +143,8 @@
+   }
+ );
+ 
+-#[rustversion::before(2026-01-27)] // See https://github.com/Lokathor/bytemuck/issues/343
+-#[cfg(feature = "nightly_portable_simd")]
+-#[cfg_attr(
+-  feature = "nightly_docs",
+-  doc(cfg(feature = "nightly_portable_simd"))
+-)]
+-unsafe impl<T, const N: usize> Pod for core::simd::Simd<T, N>
+-where
+-  T: core::simd::SimdElement + Pod,
+-  core::simd::LaneCount<N>: core::simd::SupportedLaneCount,
+-{
+-}
+-
+-#[rustversion::since(2026-01-27)] // See https://github.com/Lokathor/bytemuck/issues/343
++// rustversion treats a stable compiler as older than any nightly date, so the
++// LaneCount impl was always selected. Rust 1.100 already removed LaneCount.
+ #[cfg(feature = "nightly_portable_simd")]
+ #[cfg_attr(
+   feature = "nightly_docs",
+--- a/third_party/rust/chromium_crates_io/vendor/bytemuck-v1/src/zeroable.rs
++++ b/third_party/rust/chromium_crates_io/vendor/bytemuck-v1/src/zeroable.rs
+@@ -222,20 +222,8 @@
+     }
+ );
+ 
+-#[rustversion::before(2026-01-27)] // See https://github.com/Lokathor/bytemuck/issues/343
+-#[cfg(feature = "nightly_portable_simd")]
+-#[cfg_attr(
+-  feature = "nightly_docs",
+-  doc(cfg(feature = "nightly_portable_simd"))
+-)]
+-unsafe impl<T, const N: usize> Zeroable for core::simd::Simd<T, N>
+-where
+-  T: core::simd::SimdElement + Zeroable,
+-  core::simd::LaneCount<N>: core::simd::SupportedLaneCount,
+-{
+-}
+-
+-#[rustversion::since(2026-01-27)] // See https://github.com/Lokathor/bytemuck/issues/343
++// rustversion treats a stable compiler as older than any nightly date, so the
++// LaneCount impl was always selected. Rust 1.100 already removed LaneCount.
+ #[cfg(feature = "nightly_portable_simd")]
+ #[cfg_attr(
+   feature = "nightly_docs",
