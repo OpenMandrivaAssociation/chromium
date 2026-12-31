@@ -913,6 +913,8 @@ use_libinput=true
 use_real_dbus_clients=true
 use_vaapi_image_codecs=true
 rust_sysroot_absolute="%{_prefix}"
+# Rust 1.101 std's backtrace references these rlibs. The stock list stops at object.
+added_rust_stdlib_libs=["addr2line","gimli","miniz_oxide","adler2"]
 # 107: Build failure: GN_DEFINES+=" enable_wayland_server=true"
 # 124: Fails with 
 # ld.lld: error: undefined symbol: google::protobuf::compiler::CodeGenerator::GenerateAll(std::__Cr::vector<google::protobuf::FileDescriptor const*, std::__Cr::allocator<google::protobuf::FileDescriptor const*>> const&, std::__Cr::basic_string<char, std::__Cr::char_traits<char>, std::__Cr::allocator<char>> const&, google::protobuf::compiler::GeneratorContext*, std::__Cr::basic_string<char, std::__Cr::char_traits<char>, std::__Cr::allocator<char>>*) const
