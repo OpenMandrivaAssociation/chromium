@@ -1,0 +1,23 @@
+Clang 23 treats -fmodule-name on a precompiled header as a C++ module
+interface and then rejects build/precompile.h. Pass the flag only when
+explicit modules are enabled.
+
+--- a/build/toolchain/gcc_toolchain.gni
++++ b/build/toolchain/gcc_toolchain.gni
+@@ -13,6 +13,7 @@
+ import("//build/toolchain/cc_wrapper.gni")
+ import("//build/toolchain/rbe.gni")
+ import("//build/toolchain/toolchain.gni")
++import("//build/config/c++/c++.gni")
+ 
+ declare_args() {
+   # Enables allowlist generation for IDR_ grit defines seen by the compiler.
+@@ -287,7 +288,7 @@
+     # -fmodule-name is not supported by gcc.
+     module_name_flag = ""
+-    if (is_clang) {
++    if (is_clang && use_clang_modules) {
+       module_name_flag = " -fmodule-name=\"{{cc_module_name}}_Private\""
+     }
+ 
+     enable_linker_map = defined(invoker.enable_linker_map) &&
