@@ -759,6 +759,8 @@ sed -i -e 's,/lib/clang/,/lib64/clang/,g' buildtools/third_party/libc++/modules.
 
 # We use our version of clang, regardless of what upstream wants
 sed -i -E 's,(clang_version.*= *)".*",\1"23",' build/toolchain/toolchain.gni
+# Clang 23.1 has typehashpointersplit. typefunchashpointersplit came later.
+sed -i 's/typefunchashpointersplit/typehashpointersplit/' build/config/sanitizers/BUILD.gn
 
 cat >openmandriva.gn_args <<EOF
 use_sysroot=false
