@@ -490,6 +490,7 @@ BuildRequires:	pkgconfig(libexif)
 BuildRequires:	ninja
 BuildRequires:	nodejs
 BuildRequires:	typescript
+BuildRequires:	esbuild
 BuildRequires:	jdk-current
 
 %description
@@ -581,6 +582,10 @@ sed -i \
 sed -i "\#third_party/typescript/linux-amd64/#d" $UGDIR/utils/prune_binaries.py
 python $UGDIR/utils/prune_binaries.py ./ $UGDIR/pruning.list --verbose || :
 ln -sf /usr/bin/tsc third_party/typescript/linux-amd64/src/lib/tsc
+# Same for the DevTools esbuild binary. System esbuild is 0.28.2, matching
+# the checkout, and the linux-amd64 prebuilt cannot run on aarch64.
+mkdir -p third_party/devtools-frontend/src/third_party/esbuild
+ln -sf /usr/bin/esbuild third_party/devtools-frontend/src/third_party/esbuild/esbuild
 python $UGDIR/utils/patches.py apply ./ $UGDIR/patches
 python $UGDIR/utils/domain_substitution.py apply -r $UGDIR/domain_regex.list -f $UGDIR/domain_substitution.list -c domainsubcache.tar.gz ./
 %endif
