@@ -752,7 +752,7 @@ export RUSTC_BOOTSTRAP=1
 # which of course doesn't catch lib64 and friends...
 #sed -i -e "s,args.libclang_path,'%{_libdir}',g" build/rust/run_bindgen.py
 sed -i -e 's,/lib,/%{_lib},g' build/rust/rust_bindgen.gni
-sed -i -e 's,/lib/clang/,/lib64/clang/,g' buildtools/third_party/libc++/modules.gni third_party/openscreen/src/buildtools/third_party/libc++/BUILD.gn
+sed -i -e 's,/lib/clang/,/lib64/clang/,g' buildtools/third_party/libc++/modules.gni third_party/openscreen/src/buildtools/third_party/libc++/BUILD.gn v8/BUILD.gn
 %endif
 
 # We use our version of clang, regardless of what upstream wants
