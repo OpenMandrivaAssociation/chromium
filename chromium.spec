@@ -644,7 +644,7 @@ fi
 
 # System Rust does not ship Crubit. Skip C++ bindings for the prebuilt
 # standard library, and do not build the Rust CBOR parser that needs them.
-sed -i 's/enable_cpp_api_from_rust = enable_rust && build_with_chromium/enable_cpp_api_from_rust = enable_rust && build_with_chromium && !rust_prebuilt_stdlib/' build/config/rust.gni
+python3 -c 'from pathlib import Path; p=Path("build/config/rust.gni"); t=p.read_text(); old="enable_cpp_api_from_rust = enable_rust && build_with_chromium"; assert t.count(old)==1; p.write_text(t.replace(old, old+" && !rust_prebuilt_stdlib", 1))'
 sed -i \
 	-e 's/USE_CBOR_RUST=!$is_cronet_build/USE_CBOR_RUST=false/' \
 	-e 's/if (!is_cronet_build)/if (false)/g' \
