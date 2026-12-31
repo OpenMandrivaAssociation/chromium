@@ -586,6 +586,9 @@ ln -sf /usr/bin/tsc third_party/typescript/linux-amd64/src/lib/tsc
 # the checkout, and the linux-amd64 prebuilt cannot run on aarch64.
 mkdir -p third_party/devtools-frontend/src/third_party/esbuild
 ln -sf /usr/bin/esbuild third_party/devtools-frontend/src/third_party/esbuild/esbuild
+# Blink's gperf input is the CIPD binary, which prune deletes.
+mkdir -p third_party/gperf/cipd/bin
+ln -sf /usr/bin/gperf third_party/gperf/cipd/bin/gperf
 python $UGDIR/utils/patches.py apply ./ $UGDIR/patches
 python $UGDIR/utils/domain_substitution.py apply -r $UGDIR/domain_regex.list -f $UGDIR/domain_substitution.list -c domainsubcache.tar.gz ./
 %endif
