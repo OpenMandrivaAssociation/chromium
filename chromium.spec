@@ -642,6 +642,14 @@ if [ "$(rustc --version |awk '{ print $2; }' |cut -d. -f1-2 |sed -e 's,\.,0,')" 
 	sed -i -e 's,adler2,adler,g' build/rust/std/BUILD.gn
 fi
 
+# System Rust does not ship Crubit. Skip C++ bindings for the prebuilt
+# standard library, and do not build the Rust CBOR parser that needs them.
+sed -i 's/enable_cpp_api_from_rust = enable_rust && build_with_chromium/enable_cpp_api_from_rust = enable_rust && build_with_chromium && !rust_prebuilt_stdlib/' build/config/rust.gni
+sed -i \
+	-e 's/USE_CBOR_RUST=!$is_cronet_build/USE_CBOR_RUST=false/' \
+	-e 's/if (!is_cronet_build)/if (false)/g' \
+	components/cbor/BUILD.gn
+
 # Remove bundled libs
 # We could use build/linux/unbundle/remove_bundled_libraries.py here, but
 # that requires listing the (much bigger set of) remaining libraries and
