@@ -993,7 +993,6 @@ ninja -C out/Release-CEF cef chrome_sandbox
 mkdir -p %{buildroot}%{_bindir}
 mkdir -p %{buildroot}%{_libdir}/%{name}/locales
 mkdir -p %{buildroot}%{_libdir}/%{name}/themes
-mkdir -p %{buildroot}%{_libdir}/%{name}/default_apps
 mkdir -p %{buildroot}%{_mandir}/man1
 install -m 755 %{SOURCE1} %{buildroot}%{_libdir}/%{name}/
 install -m 755 out/Release/chrome %{buildroot}%{_libdir}/%{name}/
@@ -1023,7 +1022,8 @@ install -m 755 out/Release/libvk_swiftshader.so %{buildroot}%{_libdir}/%{name}/
 # May or may not be there depending on whether or not we use system icu
 [ -e out/Release/icudtl.dat ] && install -m 644 out/Release/icudtl.dat %{buildroot}%{_libdir}/%{name}/
 install -m 644 out/Release/*.bin %{buildroot}%{_libdir}/%{name}/
-install -m 644 chrome/browser/resources/default_apps/* %{buildroot}%{_libdir}/%{name}/default_apps/
+# Chromium 159 removed chrome/browser/resources/default_apps. Linux does
+# not load preinstalled web apps from that directory.
 ln -s %{_libdir}/%{name}/chromium-wrapper %{buildroot}%{_bindir}/%{name}
 %ifarch %{x86_64}
 cp -a out/Release/chromedriver %{buildroot}%{_libdir}/%{name}/chromedriver
@@ -1127,7 +1127,6 @@ cp -a cef/libcef_dll cef/tests %{buildroot}%{_libdir}/cef
 %{_libdir}/%{name}/resources.pak
 %{_libdir}/%{name}/resources
 %{_libdir}/%{name}/themes
-%{_libdir}/%{name}/default_apps
 %{_datadir}/applications/*.desktop
 %{_datadir}/icons/hicolor/*/apps/%{name}.png
 
