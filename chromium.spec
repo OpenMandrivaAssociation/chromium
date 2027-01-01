@@ -954,6 +954,11 @@ export CXX="%{__cxx}"
 python tools/gn/bootstrap/bootstrap.py --skip-generate-buildfiles
 # v8 metagen runs gn desc. It looks on PATH and in buildtools/, not in out/Release.
 export PATH="$PWD/out/Release:$PATH"
+# .gn points script_executable at third_party/cpython3, which is not
+# shipped. metagen's gn desc does not pass --script-executable, so the
+# dotfile value is what exec_script runs (ABF 725486).
+find . -name .gn -exec sed -i \
+	's|script_executable = "//third_party/cpython3/host/bin/python3"|script_executable = "/usr/bin/python"|' {} +
 
 python third_party/libaddressinput/chromium/tools/update-strings.py
 
