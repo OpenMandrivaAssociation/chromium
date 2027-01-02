@@ -940,6 +940,13 @@ if echo %{__cc} | grep -q clang; then
 		export CFLAGS="$CFLAGS -O2"
 		export CXXFLAGS="$CXXFLAGS -O2"
 	fi
+%ifarch aarch64
+	# The unbundle toolchain appends these flags after gn's -g0.
+	# -gdwarf-4 turns debug info back on, and ThinLTO then fails with
+	# R_AARCH64_ABS32 in .debug_info past 4GB (ABF 725569).
+	export CFLAGS="$CFLAGS -g0"
+	export CXXFLAGS="$CXXFLAGS -g0"
+%endif
 	export LDFLAGS="%{build_ldflags} -Wl,--thinlto-jobs=$_lto_cpus"
 	export AR="llvm-ar"
 	export NM="llvm-nm"
